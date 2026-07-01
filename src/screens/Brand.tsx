@@ -54,7 +54,7 @@ export default function Brand() {
         </div>
 
         {/* 02 Mascot + 03 Type */}
-        <div data-reveal style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 20 }}>
+        <div data-reveal style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 20 }}>
           <div>
             <div style={sectionLabel}>02 / Mascot — Tabi</div>
             <div style={{ background: "#FFB92E", border: "3px solid #1B1510", borderRadius: 26, boxShadow: "7px 7px 0 #1B1510", padding: 34, display: "flex", flexDirection: "column", alignItems: "center", gap: 18, height: "calc(100% - 30px)" }}>
@@ -125,7 +125,7 @@ export default function Brand() {
         </div>
 
         {/* Do / Don't */}
-        <div data-reveal style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 20 }}>
+        <div data-reveal style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 20 }}>
           <div style={{ background: "#23A25D", color: "#FFF4E4", border: "3px solid #1B1510", borderRadius: 22, boxShadow: "7px 7px 0 #1B1510", padding: 28 }}>
             <div style={{ font: "700 22px 'Lobster Two',cursive", marginBottom: 12 }}>✓ Do</div>
             <ul style={{ margin: 0, paddingLeft: 20, font: "400 15px/1.8 'Space Grotesk',sans-serif" }}>

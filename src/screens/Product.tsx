@@ -30,7 +30,7 @@ export default function Product() {
         ← Back to the shelf
       </button>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(330px,1fr))", gap: 48, alignItems: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,420px),1fr))", gap: 48, alignItems: "start" }}>
         <div style={{ position: "sticky", top: 100 }}>
           <div style={{ position: "relative", background: cur.coverBg, backgroundImage: cur.pattern, backgroundSize: cur.patternSize, border: "3px solid #1B1510", borderRadius: 26, boxShadow: "10px 10px 0 #1B1510", aspectRatio: "4/5", display: "flex", alignItems: "flex-end", padding: 34, transform: "rotate(-1.5deg)" }}>
             {cur.tag && (

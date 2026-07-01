@@ -58,14 +58,14 @@ export default function Home() {
           maxWidth: 1280,
           margin: "0 auto",
           padding: "36px 22px 18px",
-          minHeight: "calc(100vh - 250px)",
+          minHeight: "min(calc(100vh - 250px), 620px)",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(340px,1fr))",
+          gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))",
           gap: 44,
-          alignItems: "center",
+          alignItems: "stretch",
         }}
       >
-        <div>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <span
             style={{
               display: "inline-flex",
@@ -128,8 +128,8 @@ export default function Home() {
             <span style={{ font: "700 13px 'Space Mono',monospace" }}>4.9 · 3,200+ verified parent reviews</span>
           </div>
         </div>
-        <div>
-          <div style={{ position: "relative", width: "100%", maxWidth: 560, height: "min(58vw,470px)", margin: "0 auto" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ position: "relative", width: "100%", maxWidth: 660, height: "min(60vw,560px)", margin: "0 auto" }}>
             {heroFan.map((f) => (
               <button
                 key={f.id}
@@ -141,7 +141,7 @@ export default function Home() {
                   position: "absolute",
                   left: "50%",
                   bottom: "2%",
-                  width: "46%",
+                  width: "54%",
                   aspectRatio: "4/5",
                   transformOrigin: "50% 135%",
                   zIndex: f.z,
@@ -340,7 +340,7 @@ export default function Home() {
 
       {/* ============ BUNDLE POSTER ============ */}
       <section style={{ background: "#1B1510", borderTop: "3px solid #1B1510", borderBottom: "3px solid #1B1510", color: "#FFF4E4", overflow: "hidden" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 22px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 44, alignItems: "center" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 22px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 44, alignItems: "center" }}>
           <div data-reveal>
             <span style={{ display: "inline-block", background: "#FFB92E", color: "#1B1510", border: "2.5px solid #FFF4E4", borderRadius: 999, padding: "9px 15px", font: "700 11px/1 'Space Mono',monospace", letterSpacing: ".12em", textTransform: "uppercase", transform: "rotate(-3deg)" }}>
               ◉ Only 12 boxes this week
@@ -402,7 +402,7 @@ export default function Home() {
 
       {/* ============ NEWSLETTER ============ */}
       <section style={{ maxWidth: 1280, margin: "0 auto", padding: "60px 22px 70px" }}>
-        <div data-reveal style={{ background: "#23A25D", border: "3px solid #1B1510", borderRadius: 26, boxShadow: "8px 8px 0 #1B1510", padding: "44px 34px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 30, alignItems: "center", position: "relative", overflow: "hidden" }}>
+        <div data-reveal style={{ background: "#23A25D", border: "3px solid #1B1510", borderRadius: 26, boxShadow: "8px 8px 0 #1B1510", padding: "44px 34px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 30, alignItems: "center", position: "relative", overflow: "hidden" }}>
           <div>
             <h2 style={{ font: "700 clamp(32px,4.4vw,54px)/1.04 'Lobster Two',cursive", letterSpacing: 0, color: "#FFF4E4", margin: 0 }}>
               Get 10% off your first order<span style={{ color: "#FFB92E" }}>.</span>

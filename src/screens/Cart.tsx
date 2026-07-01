@@ -87,7 +87,7 @@ export default function Cart() {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(310px,1fr))", gap: 34, alignItems: "start" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,420px),1fr))", gap: 34, alignItems: "start" }}>
             {/* line items + delivery form */}
             <div>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
