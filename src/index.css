@@ -1,0 +1,388 @@
+/* ============================================================
+   TabiTabs Press — brutalist-warm design system
+   Paper + ink + one loud accent. 3px outlines, hard offset
+   shadows, tilts & stickers. Fonts: Lobster Two (display),
+   Jost (UI/numbers), Space Grotesk (body), Space Mono (labels),
+   Caveat (annotations).
+   ============================================================ */
+
+:root {
+  --paper: #fff4e4;
+  --ink: #1b1510;
+  --tomato: #ff4e1f;
+  --cobalt: #2b4bff;
+  --sunny: #ffb92e;
+  --bubblegum: #ff8fc5;
+  --grass: #23a25d;
+  --grape: #7a5cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #fff4e4;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: #1b1510;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: #ff4e1f;
+  color: #fff4e4;
+}
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #2b4bff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* film-grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+/* ---------- keyframes ---------- */
+@keyframes tt-marq {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes tt-pop {
+  0% {
+    transform: translateY(40px) scale(0.6) rotate(-5deg);
+  }
+  70% {
+    transform: translateY(-6px) scale(1.04) rotate(1deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+@keyframes tt-bob {
+  from {
+    transform: translateY(-6px) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translateY(7px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes tt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tt-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(9px);
+  }
+}
+@keyframes tt-stripe {
+  to {
+    background-position: 56px 0;
+  }
+}
+@keyframes tt-fan {
+  from {
+    transform: translateX(-50%) translateY(70px) scale(0.72);
+  }
+}
+@keyframes tabi-blink {
+  0%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ---------- scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(44px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- motion + reduced-motion ---------- */
+@media (hover: none) {
+  [data-tt-cursor] {
+    display: none;
+  }
+}
+[data-motion="off"] * {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Reusable interactive primitives
+   ============================================================ */
+
+/* shadow-lift button: nudges toward the light on hover, squashes
+   on press. Per-instance offsets/colour come from CSS vars so one
+   class covers every variant. */
+.tt-lift {
+  --lift-x: -2px;
+  --lift-y: -2px;
+  --press-x: 3px;
+  --press-y: 3px;
+  --sc: #1b1510; /* shadow colour */
+  --sh: 5px; /* resting offset */
+  --sh-h: 8px; /* hover offset */
+  --sh-a: 1px; /* pressed offset */
+  box-shadow: var(--sh) var(--sh) 0 var(--sc);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.tt-lift:hover {
+  transform: translate(var(--lift-x), var(--lift-y));
+  box-shadow: var(--sh-h) var(--sh-h) 0 var(--sc);
+}
+.tt-lift:active {
+  transform: translate(var(--press-x), var(--press-y));
+  box-shadow: var(--sh-a) var(--sh-a) 0 var(--sc);
+}
+/* variant that holds the hover look while pressed (no squash) */
+.tt-lift.np:active {
+  transform: translate(var(--lift-x), var(--lift-y));
+  box-shadow: var(--sh-h) var(--sh-h) 0 var(--sc);
+}
+
+/* small hop */
+.tt-hop {
+  transition: transform 0.1s;
+}
+.tt-hop:hover {
+  transform: translateY(-2px);
+}
+
+/* Tabi tilts his head on hover */
+.tabi:hover {
+  transform: rotate(-7deg);
+}
+
+/* logo lockup */
+.tt-logo {
+  transition: transform 0.15s ease;
+}
+.tt-logo:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+/* ---------- hero ---------- */
+.hero-word {
+  display: inline-block;
+  transition:
+    transform 0.18s ease,
+    color 0.18s ease;
+}
+.hero-word:hover {
+  color: var(--hc);
+}
+.hero-sticker {
+  display: inline-block;
+  transform: rotate(-2deg);
+  transition: transform 0.2s ease;
+}
+.hero-sticker:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+.hero-cover {
+  transform: translateX(-50%) rotate(var(--rot));
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+.hero-cover:hover {
+  transform: translateX(-50%) rotate(0deg) translateY(-26px) scale(1.06);
+  z-index: 40 !important;
+  box-shadow: 10px 14px 0 #1b1510 !important;
+}
+
+/* ---------- marquee ---------- */
+.tt-marquee-track {
+  will-change: transform;
+}
+.tt-marquee:hover .tt-marquee-track {
+  animation-play-state: paused;
+}
+.marquee-cover {
+  transform: rotate(var(--rot));
+  transition: transform 0.16s;
+}
+.marquee-cover:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+/* ---------- age bands ---------- */
+.age-band {
+  transition: padding 0.18s ease;
+}
+.age-band:hover {
+  padding-left: 26px;
+}
+
+/* ---------- manifesto sticker words ---------- */
+.manifesto-word {
+  display: inline-block;
+  transform: rotate(var(--rot));
+  transition: transform 0.18s ease;
+}
+.manifesto-word:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+/* ---------- review cards ---------- */
+.review-card {
+  transform: rotate(var(--rot));
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.review-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 9px 11px 0 #1b1510;
+}
+
+/* ---------- palette swatches ---------- */
+.swatch {
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.swatch:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 7px 10px 0 #1b1510;
+}
+
+/* ---------- product card ---------- */
+.pc-cover {
+  transform: rotate(var(--rot, 0deg));
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.pc-cover:hover {
+  transform: rotate(-2deg) translateY(-4px);
+  box-shadow: 10px 13px 0 #1b1510;
+}
+.pc-cover:active {
+  transform: scale(0.97);
+}
+.pc-title {
+  transition: color 0.15s ease;
+}
+.pc-title:hover {
+  color: #ff4e1f;
+}
+.pc-add {
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.pc-add:hover {
+  transform: translate(-2px, -2px) rotate(90deg);
+  box-shadow: 6px 6px 0 #1b1510;
+}
+.pc-add:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1b1510;
+}
+
+/* ---------- qty steppers ---------- */
+.qty-btn {
+  transition: background 0.12s ease;
+}
+.qty-btn:hover {
+  background: #ffb92e;
+}
+
+/* buy-now bar */
+.buy-now {
+  transition: transform 0.12s;
+}
+.buy-now:hover {
+  transform: scale(1.01);
+}
+
+/* text link -> tomato on hover */
+.link-tomato {
+  transition: color 0.15s ease;
+}
+.link-tomato:hover {
+  color: #ff4e1f;
+}
+.link-remove {
+  transition: color 0.15s ease;
+}
+.link-remove:hover {
+  color: #b33413;
+}
+
+/* dock nav */
+.dock-btn {
+  transition: transform 0.12s;
+}
+.dock-btn:hover {
+  transform: translateY(-2px);
+}
+.dock-btn:active {
+  transform: translateY(1px) scale(0.95);
+}
+
+/* inputs */
+.tt-input {
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.tt-input:focus {
+  border-color: #ff4e1f;
+}
