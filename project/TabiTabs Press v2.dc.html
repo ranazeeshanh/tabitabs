@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:#FFF4E4;font-family:'Space Grotesk',system-ui,sans-serif;color:#1B1510;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#FF4E1F;color:#FFF4E4}
+input,button,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2B4BFF;outline-offset:3px;border-radius:4px}
+body::after{content:"";position:fixed;inset:0;z-index:2400;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>")}
+@keyframes tt-marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tt-pop{0%{transform:translateY(40px) scale(.6) rotate(-5deg)}70%{transform:translateY(-6px) scale(1.04) rotate(1deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes tt-bob{from{transform:translateY(-6px) rotate(var(--r,0deg))}to{transform:translateY(7px) rotate(var(--r,0deg))}}
+@keyframes tt-spin{to{transform:rotate(360deg)}}
+@keyframes tt-cue{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes tt-stripe{to{background-position:56px 0}}
+@keyframes tt-fan{from{transform:translateX(-50%) translateY(70px) scale(.72)}}
+[data-reveal]{opacity:0;transform:translateY(44px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-reveal][data-in]{opacity:1;transform:none}
+@media (hover:none){[data-tt-cursor]{display:none}}
+[data-motion="off"] *{animation:none !important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.15s !important}[data-reveal]{opacity:1;transform:none}}
+</style>
+</helmet>
+<div data-motion="{{ motionAttr }}" style="min-height:100vh;display:flex;flex-direction:column">
+
+  <!-- cursor follower -->
+  <div data-tt-cursor aria-hidden="true" style="position:fixed;left:0;top:0;width:20px;height:20px;border-radius:999px;background:#FF4E1F;border:2.5px solid #1B1510;pointer-events:none;z-index:2500;transform:translate(-200px,-200px);will-change:transform"></div>
+
+  <!-- ticker -->
+  <div style="background:#FF4E1F;color:#FFF4E4;border-bottom:3px solid #1B1510;overflow:hidden;white-space:nowrap">
+    <div style="display:inline-flex;animation:tt-marq 24s linear infinite;will-change:transform">
+      <div style="display:inline-flex;gap:38px;padding:9px 19px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span>✦ Free shipping over $35</span><span>✦ 10% off first order — code HELLO10</span><span>✦ Ships in 24 hours</span><span>✦ 30-day love-it guarantee</span></div>
+      <div style="display:inline-flex;gap:38px;padding:9px 19px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase" aria-hidden="true"><span>✦ Free shipping over $35</span><span>✦ 10% off first order — code HELLO10</span><span>✦ Ships in 24 hours</span><span>✦ 30-day love-it guarantee</span></div>
+    </div>
+  </div>
+
+  <!-- top bar -->
+  <header style="position:sticky;top:0;z-index:900;background:#FFF4E4;border-bottom:3px solid #1B1510">
+    <div style="max-width:1280px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:16px">
+      <button data-cur onClick="{{ goHome }}" style="cursor:pointer;background:none;border:none;padding:0;display:flex;align-items:center;gap:11px;margin-right:auto;transition:transform .15s ease" style-hover="transform:scale(1.04) rotate(-1deg)">
+        <span style="width:46px;height:46px;flex:none;background:#FFB92E;border:3px solid #1B1510;border-radius:14px;box-shadow:3px 3px 0 #1B1510;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)"><dc-import name="TabiCat" style="width:34px;height:34px" hint-size="34px,34px"></dc-import></span>
+        <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1">
+          <span style="font:700 24px/1 'Lobster Two',cursive;letter-spacing:0">TabiTabs</span>
+          <span style="font:700 9px/1 'Space Mono',monospace;letter-spacing:.44em;color:#FF4E1F;margin-top:3px">PRESS</span>
+        </span>
+      </button>
+      <span style="font:600 16px 'Caveat',cursive;color:#8d8375;transform:rotate(-2deg)">big ideas for small hands ↴</span>
+      <button data-cur onClick="{{ goCart }}" style="cursor:pointer;background:#1B1510;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:3px 3px 0 #FF4E1F;font:600 14px/1 'Jost',sans-serif;letter-spacing:.02em;padding:12px 18px;display:flex;align-items:center;gap:9px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:5px 5px 0 #FF4E1F" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 #FF4E1F">Cart<span style="background:#FF4E1F;border:2px solid #FFF4E4;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;font:700 11px 'Space Mono',monospace">{{ count }}</span></button>
+    </div>
+  </header>
+
+  <main style="flex:1;padding-bottom:110px">
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Home">
+
+    <!-- HERO -->
+    <section style="position:relative;max-width:1280px;margin:0 auto;padding:36px 22px 18px;min-height:calc(100vh - 250px);display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:44px;align-items:center">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:8px;background:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;padding:9px 15px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 #1B1510;animation:tt-pop .6s .02s cubic-bezier(.2,.7,.2,1) backwards"><span style="color:#FF4E1F">✦</span>Storybooks & learning kits · Ages 0–5</span>
+        <h1 style="font:700 clamp(50px,6.4vw,92px)/1.08 'Lobster Two',cursive;letter-spacing:0;margin:18px 0 0">
+          <span style="display:inline-block;animation:tt-pop .7s .08s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .18s ease,color .18s ease" data-cur style-hover="color:#FF4E1F">Big</span> <span style="display:inline-block;animation:tt-pop .7s .16s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .18s ease,color .18s ease" data-cur style-hover="color:#2B4BFF">ideas</span><br>
+          <span style="display:inline-block;animation:tt-pop .7s .24s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .18s ease,color .18s ease" data-cur style-hover="color:#23A25D">for</span> <span style="display:inline-block;background:#FFB92E;border:3px solid #1B1510;border-radius:20px;padding:0 20px 6px;box-shadow:5px 5px 0 #1B1510;transform:rotate(-2deg);animation:tt-pop .7s .34s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .2s ease" data-cur style-hover="transform:rotate(0deg) scale(1.04)">small hands.</span>
+        </h1>
+        <p style="margin:18px 0 0;max-width:40ch;font:500 17px/1.5 'Space Grotesk',sans-serif;color:#4a4437">Made with early-childhood experts, loved by 40,000 families — <span style="font:600 21px 'Caveat',cursive;color:#FF4E1F">and built to survive the 400th read!</span></p>
+        <div style="display:flex;gap:13px;flex-wrap:wrap;margin-top:26px;animation:tt-pop .6s .42s cubic-bezier(.2,.7,.2,1) backwards">
+          <button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;font:600 17px/1 'Jost',sans-serif;padding:18px 28px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1B1510" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #1B1510">Shop bestsellers →</button>
+          <button data-cur onClick="{{ openLibrary }}" style="cursor:pointer;background:#FFF4E4;color:#1B1510;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;font:600 17px/1 'Jost',sans-serif;padding:18px 28px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1B1510" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #1B1510">The Starter Library</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:11px;margin-top:22px;animation:tt-pop .6s .5s cubic-bezier(.2,.7,.2,1) backwards">
+          <span style="color:#FF4E1F;font-size:18px;letter-spacing:2px">★★★★★</span>
+          <span style="font:700 13px 'Space Mono',monospace">4.9 · 3,200+ verified parent reviews</span>
+        </div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;max-width:560px;height:min(58vw,470px);margin:0 auto">
+          <sc-for list="{{ heroFan }}" as="f" hint-placeholder-count="5">
+            <button data-cur onClick="{{ f.go }}" style="cursor:pointer;position:absolute;left:50%;bottom:2%;width:46%;aspect-ratio:4/5;transform-origin:50% 135%;transform:translateX(-50%) rotate({{ f.rot }});z-index:{{ f.z }};background:{{ f.p.coverBg }};background-image:{{ f.p.pattern }};background-size:{{ f.p.patternSize }};border:3px solid #1B1510;border-radius:18px;box-shadow:6px 6px 0 #1B1510;padding:16px;display:flex;align-items:flex-end;text-align:left;animation:tt-fan .65s {{ f.delay }} cubic-bezier(.2,.7,.2,1) backwards;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease" style-hover="transform:translateX(-50%) rotate(0deg) translateY(-26px) scale(1.06);z-index:40;box-shadow:10px 14px 0 #1B1510">
+              <span style="position:absolute;top:13px;left:15px;font:700 8.5px/1 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:{{ f.p.coverFg }};opacity:.75">TabiTabs Press</span>
+              <span style="font:700 clamp(17px,1.8vw,24px)/1.1 'Lobster Two',cursive;color:{{ f.p.coverFg }};text-wrap:balance">{{ f.p.title }}</span>
+            </button>
+          </sc-for>
+          <span style="--r:6deg;position:absolute;top:0;right:2%;z-index:45;background:#FF8FC5;border:3px solid #1B1510;border-radius:999px;box-shadow:4px 4px 0 #1B1510;padding:11px 16px;font:700 12px/1 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg);animation:tt-bob 3.6s .4s ease-in-out infinite alternate">Chew-proof ✓</span>
+          <div style="position:absolute;right:-8px;bottom:-2%;width:124px;height:124px;z-index:46">
+            <svg viewBox="0 0 100 100" style="position:absolute;inset:0;animation:tt-spin 14s linear infinite" aria-hidden="true">
+              <defs><path id="tt-circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"></path></defs>
+              <text style="font:700 10.5px 'Space Mono',monospace;letter-spacing:.24em;fill:#1B1510"><textPath href="#tt-circ">READ · PLAY · GROW · REPEAT · </textPath></text>
+            </svg>
+            <div style="position:absolute;inset:28px;background:#FFF4E4;border:3px solid #1B1510;border-radius:999px;padding:4px;box-shadow:3px 3px 0 #1B1510"><dc-import name="TabiCat" style="width:100%;height:100%" hint-size="56px,56px"></dc-import></div>
+          </div>
+        </div>
+      </div>
+      <div style="grid-column:1/-1;display:flex;justify-content:center;margin-top:2px"><span style="font:700 11px 'Space Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#8d8375;display:inline-flex;flex-direction:column;align-items:center;gap:4px">Scroll<span style="animation:tt-cue 1.6s ease-in-out infinite;font-size:16px">↓</span></span></div>
+    </section>
+
+    <!-- COVER MARQUEE -->
+    <section style="border-top:3px solid #1B1510;border-bottom:3px solid #1B1510;background:#2B4BFF;overflow:hidden;padding:30px 0">
+      <div style="display:flex;width:max-content;animation:tt-marq 36s linear infinite;will-change:transform" style-hover="animation-play-state:paused">
+        <div style="display:flex;gap:22px;padding:0 11px">
+          <sc-for list="{{ marqueeBooks }}" as="m" hint-placeholder-count="8">
+            <button data-cur onClick="{{ m.go }}" style="cursor:pointer;width:168px;aspect-ratio:4/5;flex:none;background:{{ m.p.coverBg }};background-image:{{ m.p.pattern }};background-size:{{ m.p.patternSize }};border:3px solid #1B1510;border-radius:16px;box-shadow:6px 6px 0 #1B1510;padding:14px;display:flex;align-items:flex-end;text-align:left;transform:rotate({{ m.rot }});transition:transform .16s" style-hover="transform:rotate(0deg) scale(1.06)">
+              <span style="font:700 18px/1.08 'Lobster Two',cursive;color:{{ m.p.coverFg }};text-wrap:balance">{{ m.p.title }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:22px;padding:0 11px" aria-hidden="true">
+          <sc-for list="{{ marqueeBooks }}" as="m" hint-placeholder-count="8">
+            <button tabindex="-1" onClick="{{ m.go }}" style="cursor:pointer;width:168px;aspect-ratio:4/5;flex:none;background:{{ m.p.coverBg }};background-image:{{ m.p.pattern }};background-size:{{ m.p.patternSize }};border:3px solid #1B1510;border-radius:16px;box-shadow:6px 6px 0 #1B1510;padding:14px;display:flex;align-items:flex-end;text-align:left;transform:rotate({{ m.rot }})">
+              <span style="font:700 18px/1.08 'Lobster Two',cursive;color:{{ m.p.coverFg }};text-wrap:balance">{{ m.p.title }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGE BANDS -->
+    <section>
+      <div style="max-width:1280px;margin:0 auto;padding:60px 22px 26px" data-reveal>
+        <span style="display:inline-block;background:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;padding:8px 14px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 #1B1510">01 — Shop by age</span>
+        <h2 style="font:700 clamp(40px,6vw,84px)/1.05 'Lobster Two',cursive;letter-spacing:0;margin:18px 0 0">Where are they<br>right now?</h2>
+      </div>
+      <div style="border-top:3px solid #1B1510">
+        <sc-for list="{{ ageBands }}" as="a" hint-placeholder-count="3">
+          <button data-cur onClick="{{ a.go }}" style="cursor:pointer;display:block;width:100%;text-align:left;background:{{ a.bg }};color:{{ a.fg }};border:none;border-bottom:3px solid #1B1510;padding:0;transition:padding .18s ease" style-hover="padding-left:26px">
+            <span style="max-width:1280px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center">
+              <span style="font:700 clamp(54px,8vw,110px)/1 'Lobster Two',cursive;letter-spacing:0">{{ a.range }}</span>
+              <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                <span style="font:700 clamp(22px,2.6vw,34px)/1.06 'Lobster Two',cursive">{{ a.label }}</span>
+                <span style="font:500 15px/1.35 'Space Grotesk',sans-serif;opacity:.85">{{ a.desc }}</span>
+              </span>
+              <span style="width:60px;height:60px;border-radius:999px;border:3px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none">→</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section style="max-width:1280px;margin:0 auto;padding:60px 22px 10px">
+      <div data-reveal style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:28px">
+        <div>
+          <span style="display:inline-block;background:#FFB92E;border:2.5px solid #1B1510;border-radius:999px;padding:8px 14px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(2deg);box-shadow:3px 3px 0 #1B1510">02 — Fresh off the press</span>
+          <h2 style="font:700 clamp(40px,6vw,84px)/1.05 'Lobster Two',cursive;letter-spacing:0;margin:18px 0 0">The hits<span style="color:#FF4E1F">.</span></h2>
+        </div>
+        <button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:4px 4px 0 #1B1510;font:600 15px 'Jost',sans-serif;padding:14px 20px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1B1510">See all 8 →</button>
+      </div>
+      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+        <sc-for list="{{ bestsellers }}" as="item" hint-placeholder-count="4"><dc-import name="ProductCardV2" product="{{ item }}" onOpen="{{ open }}" onAdd="{{ add }}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section style="max-width:1100px;margin:0 auto;padding:80px 22px 60px;text-align:center" data-reveal>
+      <p style="margin:0;font:700 clamp(30px,4.6vw,58px)/1.22 'Lobster Two',cursive;letter-spacing:0;text-wrap:balance">Books that survive <span style="background:#FFB92E;border:2.5px solid #1B1510;border-radius:12px;padding:0 14px;display:inline-block;transform:rotate(-1.5deg);transition:transform .18s ease" style-hover="transform:rotate(0deg) scale(1.06)">bedtime</span>, bathtime, snacktime, <span style="background:#FF8FC5;border:2.5px solid #1B1510;border-radius:12px;padding:0 14px;display:inline-block;transform:rotate(1.5deg);transition:transform .18s ease" style-hover="transform:rotate(0deg) scale(1.06)">tantrum-time</span> &amp; every time after that<span style="color:#FF4E1F">.</span></p>
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px">
+        <span style="background:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;box-shadow:3px 3px 0 #1B1510;padding:11px 17px;font:700 12px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg)">Made with educators</span>
+        <span style="background:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;box-shadow:3px 3px 0 #1B1510;padding:11px 17px;font:700 12px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(1.5deg)">Chew-safe inks</span>
+        <span style="background:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;box-shadow:3px 3px 0 #1B1510;padding:11px 17px;font:700 12px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-1deg)">Ships in 24h</span>
+      </div>
+      <div style="font:600 24px 'Caveat',cursive;color:#8d8375;margin-top:26px;transform:rotate(-2deg)">— the 400th read hits different, promise. 🐾 Tabi</div>
+    </section>
+
+    <!-- BUNDLE POSTER -->
+    <section style="background:#1B1510;border-top:3px solid #1B1510;border-bottom:3px solid #1B1510;color:#FFF4E4;overflow:hidden">
+      <div style="max-width:1280px;margin:0 auto;padding:64px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:44px;align-items:center">
+        <div data-reveal>
+          <span style="display:inline-block;background:#FFB92E;color:#1B1510;border:2.5px solid #FFF4E4;border-radius:999px;padding:9px 15px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-3deg)">◉ Only 12 boxes this week</span>
+          <h2 style="font:700 clamp(44px,6vw,86px)/1.02 'Lobster Two',cursive;letter-spacing:0;margin:20px 0 0">The Starter<br>Library<span style="color:#FF4E1F">.</span></h2>
+          <p style="font:400 17px/1.5 'Space Grotesk',sans-serif;color:#d8cdbb;max-width:44ch;margin:16px 0 0">Ten best-loved books in one keepsake box — a complete first shelf, newborn nights to pre-K mornings.</p>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px">
+            <span style="font:600 54px/1 'Jost',sans-serif">$99</span>
+            <span style="font:700 20px 'Space Mono',monospace;color:#8d8375;text-decoration:line-through">$148</span>
+            <span style="background:#FF4E1F;border:2.5px solid #FFF4E4;border-radius:999px;padding:9px 14px;font:700 12px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(2deg)">Save $49</span>
+          </div>
+          <button data-cur onClick="{{ openLibrary }}" style="cursor:pointer;margin-top:26px;background:#FF4E1F;color:#FFF4E4;border:3px solid #FFF4E4;border-radius:999px;box-shadow:5px 5px 0 #FFB92E;font:600 18px/1 'Jost',sans-serif;padding:19px 30px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #FFB92E" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #FFB92E">Get the box →</button>
+        </div>
+        <div data-reveal style="display:grid;grid-template-columns:1fr 1fr;gap:16px;transform:rotate(2deg)">
+          <sc-for list="{{ bundleMinis }}" as="b" hint-placeholder-count="4">
+            <div style="aspect-ratio:4/5;background:{{ b.bg }};background-image:{{ b.pattern }};background-size:{{ b.patternSize }};border:3px solid #FFF4E4;border-radius:16px;box-shadow:6px 6px 0 rgba(255,244,228,.25);padding:14px;display:flex;align-items:flex-end;transform:rotate({{ b.rot }})">
+              <span style="font:700 17px/1.08 'Lobster Two',cursive;color:{{ b.fg }}">{{ b.title }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section style="max-width:1280px;margin:0 auto;padding:64px 22px 20px">
+      <div data-reveal>
+        <span style="display:inline-block;background:#FF8FC5;border:2.5px solid #1B1510;border-radius:999px;padding:8px 14px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 #1B1510">03 — Grown-ups agree</span>
+        <h2 style="font:700 clamp(40px,6vw,84px)/1.05 'Lobster Two',cursive;letter-spacing:0;margin:18px 0 6px">4.9 stars, 3,200 reviews<span style="color:#FF4E1F">.</span></h2>
+      </div>
+      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:30px">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+          <div style="position:relative;background:#FFF4E4;border:3px solid #1B1510;border-radius:18px;box-shadow:7px 7px 0 #1B1510;padding:28px 24px 22px;transform:rotate({{ r.rot }});transition:transform .18s ease,box-shadow .18s ease" style-hover="transform:rotate(0deg) translateY(-5px);box-shadow:9px 11px 0 #1B1510">
+            <span style="position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);width:92px;height:26px;background:{{ r.tape }};border:2.5px solid #1B1510;border-radius:6px;opacity:.95"></span>
+            <span style="color:#FF4E1F;font-size:16px;letter-spacing:2px">★★★★★</span>
+            <p style="font:500 16px/1.5 'Space Grotesk',sans-serif;margin:12px 0 16px">"{{ r.text }}"</p>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:36px;height:36px;flex:none;background:{{ r.bg }};border:2.5px solid #1B1510;border-radius:999px;display:flex;align-items:center;justify-content:center;font:600 15px 'Jost',sans-serif;color:#FFF4E4">{{ r.initial }}</span>
+              <span style="display:flex;flex-direction:column;line-height:1.2"><span style="font:600 14px 'Jost',sans-serif">{{ r.name }}</span><span style="font:400 11px 'Space Mono',monospace;color:#8d8375">Verified · {{ r.meta }}</span></span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section style="max-width:1280px;margin:0 auto;padding:60px 22px 70px">
+      <div data-reveal style="background:#23A25D;border:3px solid #1B1510;border-radius:26px;box-shadow:8px 8px 0 #1B1510;padding:44px 34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center;position:relative;overflow:hidden">
+        <div>
+          <h2 style="font:700 clamp(32px,4.4vw,54px)/1.04 'Lobster Two',cursive;letter-spacing:0;color:#FFF4E4;margin:0">Get 10% off your first order<span style="color:#FFB92E">.</span></h2>
+          <p style="font:400 16px/1.5 'Space Grotesk',sans-serif;color:#EAF7EF;margin:12px 0 0;max-width:44ch">New-release first looks, age-by-age reading tips, and a welcome code — straight to your inbox.</p>
+        </div>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FFF4E4;border:3px solid #1B1510;border-radius:18px;box-shadow:5px 5px 0 #1B1510;padding:22px;font:600 18px 'Jost',sans-serif;transform:rotate(-1deg)">You're in! 🎉 Code <span style="font:700 16px 'Space Mono',monospace;color:#FF4E1F">HELLO10</span> is flying to your inbox.</div>
+        </sc-if>
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ subscribe }}" style="display:flex;gap:12px;flex-wrap:wrap">
+            <input value="{{ email }}" onChange="{{ setEmail }}" type="email" required placeholder="you@email.com" aria-label="Email address" style="flex:1;min-width:200px;background:#FFF4E4;border:3px solid #1B1510;border-radius:999px;padding:17px 20px;font:700 15px 'Space Mono',monospace;color:#1B1510;outline:none" style-focus="border-color:#FF4E1F">
+            <button data-cur type="submit" style="cursor:pointer;background:#FFB92E;color:#1B1510;border:3px solid #1B1510;border-radius:999px;box-shadow:4px 4px 0 #1B1510;font:600 16px/1 'Jost',sans-serif;padding:17px 24px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1B1510">Send my code →</button>
+          </form>
+        </sc-if>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ============ SHOP ============ -->
+  <sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Shop" style="max-width:1280px;margin:0 auto;padding:40px 22px 40px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div>
+        <span style="display:inline-block;background:#FFB92E;border:2.5px solid #1B1510;border-radius:999px;padding:8px 14px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 #1B1510">The shelf</span>
+        <h1 style="font:700 clamp(48px,8vw,110px)/1 'Lobster Two',cursive;letter-spacing:0;margin:16px 0 0">All the<br>good stuff<span style="color:#FF4E1F">.</span></h1>
+      </div>
+      <span style="font:700 13px 'Space Mono',monospace;letter-spacing:.08em;color:#8d8375;padding-bottom:10px">{{ shopCount }} books & kits</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin:48px 0 30px">
+      <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+        <span style="font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8d8375;margin-right:5px">Age</span>
+        <sc-for list="{{ ageChips }}" as="c" hint-placeholder-count="4"><button data-cur onClick="{{ c.go }}" style="cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2.5px solid #1B1510;border-radius:999px;font:600 14px/1 'Jost',sans-serif;padding:11px 17px;box-shadow:3px 3px 0 #1B1510;transition:transform .1s" style-hover="transform:translateY(-2px)">{{ c.label }}</button></sc-for>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+        <span style="font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8d8375;margin-right:5px">Type</span>
+        <sc-for list="{{ typeChips }}" as="c" hint-placeholder-count="5"><button data-cur onClick="{{ c.go }}" style="cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2.5px solid #1B1510;border-radius:999px;font:600 14px/1 'Jost',sans-serif;padding:11px 17px;box-shadow:3px 3px 0 #1B1510;transition:transform .1s" style-hover="transform:translateY(-2px)">{{ c.label }}</button></sc-for>
+      </div>
+    </div>
+    <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+        <sc-for list="{{ shopList }}" as="item" hint-placeholder-count="8"><dc-import name="ProductCardV2" product="{{ item }}" onOpen="{{ open }}" onAdd="{{ add }}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+      <div style="border:3px dashed #1B1510;border-radius:22px;padding:50px;text-align:center;font:600 20px 'Jost',sans-serif">Nothing on this shelf — try a wider age or type!</div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ============ PRODUCT ============ -->
+  <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Product detail" style="max-width:1280px;margin:0 auto;padding:40px 22px 40px">
+    <button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:none;border:none;padding:0;font:700 12px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#8d8375;margin-bottom:22px" style-hover="color:#FF4E1F">← Back to the shelf</button>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:48px;align-items:start">
+      <div style="position:sticky;top:100px">
+        <div style="position:relative;background:{{ cur.coverBg }};background-image:{{ cur.pattern }};background-size:{{ cur.patternSize }};border:3px solid #1B1510;border-radius:26px;box-shadow:10px 10px 0 #1B1510;aspect-ratio:4/5;display:flex;align-items:flex-end;padding:34px;transform:rotate(-1.5deg)">
+          <sc-if value="{{ cur.tag }}" hint-placeholder-val="Bestseller"><span style="position:absolute;top:20px;right:18px;background:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:3px 3px 0 #1B1510;padding:10px 16px;font:700 12px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(6deg)">{{ cur.tag }}</span></sc-if>
+          <span style="position:absolute;top:24px;left:30px;font:700 10px/1 'Space Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:{{ cur.coverFg }};opacity:.75">TabiTabs Press</span>
+          <span style="font:700 clamp(38px,4vw,58px)/1.06 'Lobster Two',cursive;letter-spacing:0;color:{{ cur.coverFg }};text-wrap:balance">{{ cur.title }}</span>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="font:700 11px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:2.5px solid #1B1510;border-radius:999px;padding:8px 13px;background:#FFF4E4">{{ cur.type }}</span>
+          <span style="font:700 11px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:2.5px solid #1B1510;border-radius:999px;padding:8px 13px;background:#FFB92E">Ages {{ cur.age }}</span>
+        </div>
+        <h1 style="font:700 clamp(40px,5.4vw,72px)/1.04 'Lobster Two',cursive;letter-spacing:0;margin:16px 0 0">{{ cur.title }}</h1>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+          <span style="color:#FF4E1F;font-size:18px;letter-spacing:2px">★★★★★</span>
+          <span style="font:700 13px 'Space Mono',monospace">{{ cur.rating }}</span>
+          <span style="font:400 13px 'Space Mono',monospace;color:#8d8375">({{ cur.reviews }} reviews)</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-top:18px">
+          <span style="font:600 52px/1 'Jost',sans-serif">${{ cur.price }}</span>
+          <sc-if value="{{ curHasCompare }}" hint-placeholder-val="{{ false }}"><span style="font:700 20px 'Space Mono',monospace;color:#b3a893;text-decoration:line-through">${{ cur.compare }}</span></sc-if>
+        </div>
+        <p style="font:400 17px/1.55 'Space Grotesk',sans-serif;color:#4a4437;max-width:52ch;margin:18px 0 0">{{ cur.blurb }}</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin:24px 0 0">
+          <sc-for list="{{ cur.inside }}" as="b" hint-placeholder-count="3"><div style="display:flex;gap:12px;align-items:center"><span style="width:26px;height:26px;flex:none;background:#23A25D;color:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;display:flex;align-items:center;justify-content:center;font:700 13px 'Space Mono',monospace">✓</span><span style="font:500 15.5px 'Space Grotesk',sans-serif">{{ b }}</span></div></sc-for>
+        </div>
+        <div style="display:flex;gap:14px;align-items:stretch;margin:28px 0 0;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;border:3px solid #1B1510;border-radius:999px;background:#FFF4E4;overflow:hidden">
+            <button data-cur onClick="{{ decQty }}" aria-label="Decrease quantity" style="cursor:pointer;background:none;border:none;font:600 24px 'Jost',sans-serif;padding:0 20px;align-self:stretch" style-hover="background:#FFB92E">–</button>
+            <span style="font:700 18px 'Space Mono',monospace;min-width:44px;text-align:center">{{ qty }}</span>
+            <button data-cur onClick="{{ incQty }}" aria-label="Increase quantity" style="cursor:pointer;background:none;border:none;font:600 24px 'Jost',sans-serif;padding:0 20px;align-self:stretch" style-hover="background:#FFB92E">+</button>
+          </div>
+          <button data-cur onClick="{{ addCurrent }}" style="cursor:pointer;flex:1;min-width:230px;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;font:600 19px/1 'Jost',sans-serif;padding:19px 24px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1B1510" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #1B1510">Add to cart · ${{ curLineTotal }}</button>
+        </div>
+        <button data-cur onClick="{{ buyNow }}" style="cursor:pointer;width:100%;background:#1B1510;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;font:600 16px/1 'Jost',sans-serif;padding:17px;margin-top:14px;transition:transform .12s" style-hover="transform:scale(1.01)">Buy it now →</button>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px">
+          <sc-for list="{{ trustBadges }}" as="t" hint-placeholder-count="3"><div style="border:2.5px solid #1B1510;border-radius:16px;background:#FFF4E4;padding:13px 12px;display:flex;flex-direction:column;gap:3px"><span style="font:600 13px 'Jost',sans-serif">{{ t.h }}</span><span style="font:400 10.5px/1.35 'Space Mono',monospace;color:#8d8375">{{ t.s }}</span></div></sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:64px">
+      <h2 style="font:700 clamp(30px,4vw,52px)/1.06 'Lobster Two',cursive;letter-spacing:0;margin:0 0 24px">Frequently read together<span style="color:#FF4E1F">.</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+        <sc-for list="{{ related }}" as="item" hint-placeholder-count="4"><dc-import name="ProductCardV2" product="{{ item }}" onOpen="{{ open }}" onAdd="{{ add }}" hint-size="100%,440px"></dc-import></sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ CART ============ -->
+  <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Cart & checkout" style="max-width:1140px;margin:0 auto;padding:40px 22px 40px">
+    <sc-if value="{{ orderPlaced }}" hint-placeholder-val="{{ false }}">
+      <div style="border:3px solid #1B1510;border-radius:26px;box-shadow:9px 9px 0 #1B1510;background:#FFF4E4;padding:54px 40px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;max-width:620px;margin:30px auto">
+        <div style="width:110px;height:110px;background:#FFB92E;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;display:flex;align-items:center;justify-content:center;padding:12px;transform:rotate(-4deg)"><dc-import name="TabiCat" style="width:100%;height:100%" hint-size="86px,86px"></dc-import></div>
+        <h1 style="font:700 clamp(34px,5vw,52px)/1.04 'Lobster Two',cursive;letter-spacing:0;margin:0">Box packed<span style="color:#FF4E1F">!</span></h1>
+        <p style="font:400 16px/1.5 'Space Grotesk',sans-serif;color:#4a4437;margin:0;max-width:40ch">Tabi is taping it up right now. Confirmation is on its way — your books ship within 24 hours.</p>
+        <button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;font:600 17px/1 'Jost',sans-serif;padding:17px 26px;margin-top:6px" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1B1510">Keep browsing →</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ cartActive }}" hint-placeholder-val="{{ true }}">
+    <div>
+      <span style="display:inline-block;background:#FF8FC5;border:2.5px solid #1B1510;border-radius:999px;padding:8px 14px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 #1B1510">Almost theirs</span>
+      <h1 style="font:700 clamp(48px,8vw,100px)/1 'Lobster Two',cursive;letter-spacing:0;margin:14px 0 34px">Your stack<span style="color:#FF4E1F">.</span></h1>
+      <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="border:3px solid #1B1510;border-radius:26px;box-shadow:8px 8px 0 #1B1510;background:#FFF4E4;padding:48px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;max-width:560px">
+          <div style="width:104px;height:104px"><dc-import name="TabiCat" style="width:104px;height:104px" hint-size="104px,104px"></dc-import></div>
+          <div style="font:700 28px 'Lobster Two',cursive">The stack is empty!</div>
+          <p style="font:400 15px 'Space Grotesk',sans-serif;color:#4a4437;margin:0">Tabi's paws are itching to pack a box. Go find their next favorite.</p>
+          <button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;font:600 16px/1 'Jost',sans-serif;padding:16px 24px" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1B1510">Start the stack →</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ cartFull }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <div style="background:#1B1510;color:#FFF4E4;border:3px solid #1B1510;border-radius:18px;padding:16px 20px;margin-bottom:26px">
+          <div style="font:600 15px 'Jost',sans-serif;margin-bottom:10px">{{ shipMsg }}</div>
+          <div style="height:18px;background:#3d362b;border:2.5px solid #FFF4E4;border-radius:999px;overflow:hidden"><div style="height:100%;width:{{ shipPct }};background:#FFB92E;background-image:repeating-linear-gradient(-45deg,rgba(27,21,16,.25) 0 10px,transparent 10px 28px);background-size:56px 100%;border-radius:999px;animation:tt-stripe 1.2s linear infinite;transition:width .4s"></div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:34px;align-items:start">
+          <div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <sc-for list="{{ cartLines }}" as="l" hint-placeholder-count="2">
+                <div style="display:flex;gap:16px;padding:16px;border:3px solid #1B1510;border-radius:20px;background:#FFF4E4;box-shadow:5px 5px 0 #1B1510;align-items:center">
+                  <button data-cur onClick="{{ l.openIt }}" style="cursor:pointer;width:70px;height:88px;flex:none;background:{{ l.p.coverBg }};background-image:{{ l.p.pattern }};background-size:{{ l.p.patternSize }};border:2.5px solid #1B1510;border-radius:12px;display:flex;align-items:flex-end;padding:7px;text-align:left"><span style="font:700 10px/1.05 'Lobster Two',cursive;color:{{ l.p.coverFg }}">{{ l.p.title }}</span></button>
+                  <div style="flex:1;min-width:0">
+                    <div style="font:700 19px/1.1 'Lobster Two',cursive">{{ l.p.title }}</div>
+                    <div style="font:400 11px 'Space Mono',monospace;color:#8d8375;margin-top:4px">{{ l.p.type }} · Ages {{ l.p.age }}</div>
+                    <button data-cur onClick="{{ l.remove }}" style="cursor:pointer;background:none;border:none;padding:0;margin-top:9px;font:700 11px 'Space Mono',monospace;color:#FF4E1F;text-transform:uppercase;letter-spacing:.06em;text-decoration:underline;text-underline-offset:3px" style-hover="color:#B33413">Remove</button>
+                  </div>
+                  <div style="display:flex;align-items:center;border:2.5px solid #1B1510;border-radius:999px;overflow:hidden;background:#FFF4E4">
+                    <button data-cur onClick="{{ l.dec }}" aria-label="Decrease" style="cursor:pointer;background:none;border:none;font:600 18px 'Jost',sans-serif;padding:7px 13px" style-hover="background:#FFB92E">–</button>
+                    <span style="font:700 14px 'Space Mono',monospace;min-width:28px;text-align:center">{{ l.qty }}</span>
+                    <button data-cur onClick="{{ l.inc }}" aria-label="Increase" style="cursor:pointer;background:none;border:none;font:600 18px 'Jost',sans-serif;padding:7px 13px" style-hover="background:#FFB92E">+</button>
+                  </div>
+                  <div style="font:600 20px 'Jost',sans-serif;min-width:64px;text-align:right">${{ l.lineTotal }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:30px">
+              <h2 style="font:700 26px 'Lobster Two',cursive;margin:0 0 14px">Delivery details</h2>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <input placeholder="Email address" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none" style-focus="border-color:#FF4E1F">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><input placeholder="First name" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none;min-width:0" style-focus="border-color:#FF4E1F"><input placeholder="Last name" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none;min-width:0" style-focus="border-color:#FF4E1F"></div>
+                <input placeholder="Shipping address" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none" style-focus="border-color:#FF4E1F">
+                <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px"><input placeholder="City" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none;min-width:0" style-focus="border-color:#FF4E1F"><input placeholder="State" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none;min-width:0" style-focus="border-color:#FF4E1F"><input placeholder="ZIP" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:500 15px 'Space Grotesk',sans-serif;outline:none;min-width:0" style-focus="border-color:#FF4E1F"></div>
+                <input placeholder="Card number" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:600 15px 'Space Mono',monospace;outline:none" style-focus="border-color:#FF4E1F">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><input placeholder="MM / YY" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:600 15px 'Space Mono',monospace;outline:none;min-width:0" style-focus="border-color:#FF4E1F"><input placeholder="CVC" style="background:#FFF4E4;border:3px solid #1B1510;border-radius:16px;padding:15px 17px;font:600 15px 'Space Mono',monospace;outline:none;min-width:0" style-focus="border-color:#FF4E1F"></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:sticky;top:100px;background:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:8px 8px 0 #1B1510;padding:24px">
+            <h2 style="font:700 24px 'Lobster Two',cursive;margin:0 0 16px">Summary</h2>
+            <div style="display:flex;gap:8px;margin-bottom:14px">
+              <input value="{{ promo }}" onChange="{{ setPromo }}" placeholder="Promo code" aria-label="Promo code" style="flex:1;min-width:0;background:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;padding:12px 15px;font:700 13px 'Space Mono',monospace;text-transform:uppercase;outline:none" style-focus="border-color:#FF4E1F">
+              <button data-cur onClick="{{ applyPromo }}" style="cursor:pointer;background:#1B1510;color:#FFF4E4;border:2.5px solid #1B1510;border-radius:999px;font:600 14px 'Jost',sans-serif;padding:0 18px">Apply</button>
+            </div>
+            <sc-if value="{{ promoApplied }}" hint-placeholder-val="{{ false }}"><div style="font:700 11px 'Space Mono',monospace;color:#23A25D;text-transform:uppercase;margin:-4px 0 12px">✓ HELLO10 — 10% off applied</div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:11px;font:500 15px 'Space Grotesk',sans-serif">
+              <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span style="font:700 14px 'Space Mono',monospace">${{ subtotal }}</span></div>
+              <sc-if value="{{ promoApplied }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;color:#23A25D"><span>Discount (10%)</span><span style="font:700 14px 'Space Mono',monospace">–${{ discount }}</span></div></sc-if>
+              <div style="display:flex;justify-content:space-between"><span>Shipping</span><span style="font:700 14px 'Space Mono',monospace">{{ shipLabel }}</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid #1B1510;margin-top:16px;padding-top:16px"><span style="font:600 20px 'Jost',sans-serif">Total</span><span style="font:600 34px 'Jost',sans-serif">${{ total }}</span></div>
+            <button data-cur onClick="{{ placeOrder }}" style="cursor:pointer;width:100%;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:5px 5px 0 #1B1510;font:600 19px/1 'Jost',sans-serif;padding:19px;margin-top:20px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px);box-shadow:8px 8px 0 #1B1510" style-active="transform:translate(3px,3px);box-shadow:1px 1px 0 #1B1510">Place order →</button>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:16px;font:400 11px/1.5 'Space Mono',monospace;color:#6f6759"><span>🔒 Secure 256-bit checkout</span><span>↺ 30-day love-it-or-return guarantee</span><span>✦ Ships within 24 hours</span></div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <!-- ============ BRAND ============ -->
+  <sc-if value="{{ isBrand }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Brand system">
+    <section style="background:#1B1510;color:#FFF4E4;border-bottom:3px solid #1B1510;overflow:hidden">
+      <div style="max-width:1280px;margin:0 auto;padding:64px 22px;position:relative">
+        <span style="display:inline-block;background:#FFB92E;color:#1B1510;border:2.5px solid #FFF4E4;border-radius:999px;padding:9px 15px;font:700 11px/1 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg)">The brand system</span>
+        <h1 style="font:700 clamp(52px,9vw,128px)/.98 'Lobster Two',cursive;letter-spacing:0;margin:20px 0 0">TabiTabs<br>Press<span style="color:#FF4E1F">.</span></h1>
+        <p style="font:400 18px/1.5 'Space Grotesk',sans-serif;color:#d8cdbb;max-width:50ch;margin:20px 0 0">Sticker-bright, chunky, and impossible to ignore. A playful identity with honest ink outlines — built for messy hands and the grown-ups who love them.</p>
+        <div style="position:absolute;right:4%;bottom:-30px;width:190px;height:190px;transform:rotate(6deg);opacity:.98"><dc-import name="TabiCat" style="width:100%;height:100%" hint-size="190px,190px"></dc-import></div>
+      </div>
+    </section>
+    <div style="max-width:1140px;margin:0 auto;padding:50px 22px 40px;display:flex;flex-direction:column;gap:52px">
+      <div data-reveal>
+        <div style="font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8d8375;margin-bottom:16px">01 / Logo lockup</div>
+        <div style="background:#FFF4E4;border:3px solid #1B1510;border-radius:26px;box-shadow:9px 9px 0 #1B1510;padding:44px;display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+          <span style="width:104px;height:104px;flex:none;background:#FFB92E;border:3px solid #1B1510;border-radius:24px;box-shadow:5px 5px 0 #1B1510;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)"><dc-import name="TabiCat" style="width:78px;height:78px" hint-size="78px,78px"></dc-import></span>
+          <span style="display:flex;flex-direction:column;line-height:1">
+            <span style="font:700 clamp(40px,6vw,72px)/1 'Lobster Two',cursive;letter-spacing:0">TabiTabs</span>
+            <span style="font:700 clamp(13px,2vw,19px)/1 'Space Mono',monospace;letter-spacing:.5em;color:#FF4E1F;margin-top:8px">PRESS</span>
+          </span>
+          <span style="margin-left:auto;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:4px 4px 0 #1B1510;padding:13px 20px;font:700 14px/1 'Space Mono',monospace;letter-spacing:.26em;transform:rotate(6deg)">PRESS</span>
+        </div>
+      </div>
+      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+        <div>
+          <div style="font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8d8375;margin-bottom:16px">02 / Mascot — Tabi</div>
+          <div style="background:#FFB92E;border:3px solid #1B1510;border-radius:26px;box-shadow:7px 7px 0 #1B1510;padding:34px;display:flex;flex-direction:column;align-items:center;gap:18px;height:calc(100% - 30px)">
+            <div style="width:170px;height:170px;background:#FFF4E4;border:3px solid #1B1510;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:22px"><dc-import name="TabiCat" style="width:100%;height:100%" hint-size="126px,126px"></dc-import></div>
+            <p style="font:500 14.5px/1.5 'Space Grotesk',sans-serif;margin:0;text-align:center;max-width:36ch">A curious tabby (the name is the whole joke). Flat shapes, thick outlines — scales from favicon to tote bag.</p>
+          </div>
+        </div>
+        <div>
+          <div style="font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8d8375;margin-bottom:16px">03 / Type</div>
+          <div style="display:flex;flex-direction:column;gap:16px;height:calc(100% - 30px)">
+            <div style="background:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:6px 6px 0 #1B1510;padding:24px;flex:1">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font:700 15px 'Lobster Two',cursive">Lobster Two</span><span style="font:400 11px 'Space Mono',monospace;color:#8d8375">Display · headings</span></div>
+              <div style="font:700 44px/1.05 'Lobster Two',cursive;margin-top:10px">Read me a story!</div>
+            </div>
+            <div style="background:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:6px 6px 0 #1B1510;padding:24px;flex:1">
+              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font:600 15px 'Jost',sans-serif">Jost</span><span style="font:400 11px 'Space Mono',monospace;color:#8d8375">UI · buttons & numbers</span></div>
+              <div style="font:600 44px/.98 'Jost',sans-serif;letter-spacing:-.02em;margin-top:10px">Add to cart · $16</div>
+            </div>
+            <div style="background:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:6px 6px 0 #1B1510;padding:24px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font:600 15px 'Space Grotesk',sans-serif">Space Grotesk</span><span style="font:400 11px 'Space Mono',monospace;color:#8d8375">Body</span></div><p style="font:400 15px/1.5 'Space Grotesk',sans-serif;margin:10px 0 0">Warm, legible copy for grown-ups shopping at 10pm.</p></div>
+            <div style="background:#1B1510;color:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:6px 6px 0 #FFB92E;padding:24px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font:700 14px 'Space Mono',monospace">Space Mono</span><span style="font:400 11px 'Space Mono',monospace;color:#8d8375">Labels · stickers</span></div><p style="font:400 13px/1.6 'Space Mono',monospace;margin:10px 0 0">AGES 0–5 · $16.00 · SHIPS 24H</p></div>
+            <div style="background:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:6px 6px 0 #1B1510;padding:20px 24px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font:600 20px 'Caveat',cursive">Caveat</span><span style="font:400 11px 'Space Mono',monospace;color:#8d8375">Annotations</span></div><div style="font:600 24px 'Caveat',cursive;color:#FF4E1F;margin-top:6px;transform:rotate(-2deg)">little handwritten asides! ↴</div></div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal>
+        <div style="font:700 11px 'Space Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#8d8375;margin-bottom:16px">04 / Palette</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px">
+          <sc-for list="{{ palette }}" as="c" hint-placeholder-count="8">
+            <div style="border:3px solid #1B1510;border-radius:18px;box-shadow:5px 5px 0 #1B1510;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease" style-hover="transform:translateY(-5px) rotate(-1deg);box-shadow:7px 10px 0 #1B1510">
+              <div style="background:{{ c.hex }};height:92px;border-bottom:3px solid #1B1510"></div>
+              <div style="padding:11px 13px;background:#FFF4E4"><div style="font:600 14px 'Jost',sans-serif">{{ c.name }}</div><div style="font:400 10.5px 'Space Mono',monospace;color:#8d8375">{{ c.hex }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+        <div style="background:#23A25D;color:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:7px 7px 0 #1B1510;padding:28px"><div style="font:700 22px 'Lobster Two',cursive;margin-bottom:12px">✓ Do</div><ul style="margin:0;padding-left:20px;font:400 15px/1.8 'Space Grotesk',sans-serif"><li>Go oversized — type is the imagery</li><li>Thick 3px ink outlines + hard offset shadows</li><li>Stickers, tilt, and one loud accent per moment</li></ul></div>
+        <div style="background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;border-radius:22px;box-shadow:7px 7px 0 #1B1510;padding:28px"><div style="font:700 22px 'Lobster Two',cursive;margin-bottom:12px">✕ Don't</div><ul style="margin:0;padding-left:20px;font:400 15px/1.8 'Space Grotesk',sans-serif"><li>No gradients, no blur, no soft pastels</li><li>Don't recolor Tabi outside the palette</li><li>Never shrink the headline — cut words instead</li></ul></div>
+      </div>
+      <div data-reveal style="background:#FFB92E;border:3px solid #1B1510;border-radius:26px;box-shadow:9px 9px 0 #1B1510;padding:46px;text-align:center;position:relative;overflow:hidden">
+        <div style="font:700 11px 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase">The tagline</div>
+        <div style="font:700 clamp(38px,6.4vw,80px)/1.02 'Lobster Two',cursive;letter-spacing:0;margin-top:14px">Big ideas for<br><span style="color:#FF4E1F">small hands.</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background:#1B1510;color:#FFF4E4;border-top:3px solid #1B1510;padding-bottom:96px">
+    <div style="overflow:hidden;white-space:nowrap;border-bottom:2px solid #3d362b">
+      <div style="display:inline-flex;animation:tt-marq 32s linear infinite;will-change:transform">
+        <span style="font:700 clamp(60px,9vw,120px)/1.25 'Lobster Two',cursive;letter-spacing:0;padding:10px 0">TabiTabs Press <span style="color:#FF4E1F">✦</span> Big ideas for small hands <span style="color:#FFB92E">✦</span>&nbsp;</span>
+        <span style="font:700 clamp(60px,9vw,120px)/1.25 'Lobster Two',cursive;letter-spacing:0;padding:10px 0" aria-hidden="true">TabiTabs Press <span style="color:#FF4E1F">✦</span> Big ideas for small hands <span style="color:#FFB92E">✦</span>&nbsp;</span>
+      </div>
+    </div>
+    <div style="max-width:1280px;margin:0 auto;padding:38px 22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px"><span style="width:46px;height:46px;background:#FFB92E;border:2.5px solid #FFF4E4;border-radius:14px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)"><dc-import name="TabiCat" style="width:34px;height:34px" hint-size="34px,34px"></dc-import></span><span style="display:flex;flex-direction:column;line-height:1"><span style="font:700 22px 'Lobster Two',cursive">TabiTabs</span><span style="font:700 8px 'Space Mono',monospace;letter-spacing:.44em;color:#FFB92E;margin-top:3px">PRESS</span></span></div>
+        <p style="font:400 13px/1.55 'Space Grotesk',sans-serif;color:#b3a893;margin:14px 0 0;max-width:30ch">Storybooks & learning kits for ages 0–5, made with early-childhood experts.</p>
+      </div>
+      <div><div style="font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB92E;margin-bottom:12px">Shop</div><div style="display:flex;flex-direction:column;gap:9px;font:500 14px 'Space Grotesk',sans-serif;color:#d8cdbb;align-items:flex-start"><button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit" style-hover="color:#FF4E1F">All books</button><button data-cur onClick="{{ openLibrary }}" style="cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit" style-hover="color:#FF4E1F">The Starter Library</button><button data-cur onClick="{{ shopAll }}" style="cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit" style-hover="color:#FF4E1F">Shop by age</button></div></div>
+      <div><div style="font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB92E;margin-bottom:12px">Company</div><div style="display:flex;flex-direction:column;gap:9px;font:500 14px 'Space Grotesk',sans-serif;color:#d8cdbb;align-items:flex-start"><button data-cur onClick="{{ goBrand }}" style="cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit" style-hover="color:#FF4E1F">Our brand</button><span>Our experts</span><span>Contact</span></div></div>
+      <div><div style="font:700 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB92E;margin-bottom:12px">Help</div><div style="display:flex;flex-direction:column;gap:9px;font:500 14px 'Space Grotesk',sans-serif;color:#d8cdbb;align-items:flex-start"><span>Shipping</span><span>Returns · 30 days</span><span>FAQ</span></div></div>
+    </div>
+    <div style="border-top:2px solid #3d362b;padding:16px 22px;text-align:center;font:400 11px 'Space Mono',monospace;color:#8d8375;letter-spacing:.08em">© 2026 TABITABS PRESS · MADE FOR MESSY HANDS & CURIOUS MINDS</div>
+  </footer>
+
+  <!-- DOCK NAV -->
+  <nav aria-label="Main" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1000;background:#FFF4E4;border:3px solid #1B1510;border-radius:999px;box-shadow:6px 6px 0 #1B1510;padding:8px;display:flex;gap:6px;align-items:center">
+    <sc-for list="{{ dockItems }}" as="d" hint-placeholder-count="4">
+      <button data-cur onClick="{{ d.go }}" style="cursor:pointer;background:{{ d.bg }};color:{{ d.fg }};border:none;border-radius:999px;font:600 15px/1 'Jost',sans-serif;padding:13px 18px;transition:transform .12s" style-hover="transform:translateY(-2px)" style-active="transform:translateY(1px) scale(.95)">{{ d.label }}</button>
+    </sc-for>
+    <button data-cur onClick="{{ goCart }}" style="cursor:pointer;background:#FF4E1F;color:#FFF4E4;border:none;border-radius:999px;font:600 15px/1 'Jost',sans-serif;padding:13px 18px;display:flex;align-items:center;gap:8px;transition:transform .12s" style-hover="transform:translateY(-2px)" style-active="transform:translateY(1px) scale(.95)">Cart<span style="background:#1B1510;border-radius:999px;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;font:700 11px 'Space Mono',monospace">{{ count }}</span></button>
+  </nav>
+
+  <!-- TOAST -->
+  <sc-if value="{{ flash }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:100px;transform:translateX(-50%) rotate(-1deg);z-index:1100;background:#1B1510;color:#FFF4E4;border:3px solid #FFF4E4;border-radius:999px;box-shadow:5px 5px 0 #FF4E1F;padding:13px 20px;display:flex;align-items:center;gap:12px;animation:tt-pop .35s cubic-bezier(.2,.7,.2,1) both">
+      <span style="font:600 15px 'Jost',sans-serif"><span style="color:#FFB92E">✓</span> {{ flash }} added!</span>
+      <button data-cur onClick="{{ goCart }}" style="cursor:pointer;background:#FF4E1F;color:#FFF4E4;border:2px solid #FFF4E4;border-radius:999px;font:600 13px 'Jost',sans-serif;padding:8px 13px">View cart →</button>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;ambientMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { screen:'home', selectedId:'moon', ageFilter:'all', typeFilter:'all', qty:1, cart:{}, email:'', subscribed:false, promo:'', promoApplied:false, orderPlaced:false, flash:null };
+
+  products() {
+    const dotsLight = 'radial-gradient(rgba(255,244,228,.28) 3px, transparent 3.5px)';
+    const dotsDark = 'radial-gradient(rgba(27,21,16,.16) 3px, transparent 3.5px)';
+    const stripesLight = 'repeating-linear-gradient(-45deg, rgba(255,244,228,.16) 0 14px, transparent 14px 34px)';
+    const stripesDark = 'repeating-linear-gradient(-45deg, rgba(27,21,16,.1) 0 14px, transparent 14px 34px)';
+    return [
+      {id:'moon', title:'Moon, Are You Awake?', type:'Storybook', age:'0-1', band:'baby', price:14, rating:'4.9', reviews:'812', tag:'Bestseller', coverBg:'#2B4BFF', coverFg:'#FFF4E4', pattern:dotsLight, patternSize:'28px 28px', blurb:'A hushed bedtime call-and-response that helps the littlest listeners wind down — soft rhythms, high-contrast art, and a moon who always answers back.', inside:['24 thick board pages','High-contrast newborn art','Rounded, chew-safe corners']},
+      {id:'truck', title:'The Very Loud Truck', type:'Storybook', age:'1-3', band:'toddler', price:16, rating:'4.8', reviews:'1203', tag:'Bestseller', coverBg:'#FF4E1F', coverFg:'#FFF4E4', pattern:stripesLight, patternSize:'auto', blurb:'BEEP! HONK! VROOM! A noisy, joyful romp that turns toddler energy into first words and big belly laughs.', inside:['28 pages','Sound-word vocabulary','Wipe-clean cover']},
+      {id:'count', title:'Count With Tabi', type:'Board Book', age:'1-3', band:'toddler', price:15, rating:'4.9', reviews:'640', tag:'New', coverBg:'#FFB92E', coverFg:'#1B1510', pattern:dotsDark, patternSize:'26px 26px', blurb:'One curious cat, ten tiny adventures. Numbers 1 to 10 with touch-and-find friends on every spread.', inside:['1–10 counting','Finger-trace numerals','Chunky board pages']},
+      {id:'abc', title:'ABC Big & Small', type:'Flashcards', age:'3-5', band:'preschool', price:18, rating:'4.7', reviews:'388', tag:'', coverBg:'#23A25D', coverFg:'#FFF4E4', pattern:stripesLight, patternSize:'auto', blurb:'52 oversized alphabet cards — uppercase on one side, lowercase on the other — built for messy hands and confident new readers.', inside:['52 coated cards','Upper + lowercase','Storage box included']},
+      {id:'feelings', title:'Feelings Are Weather', type:'Storybook', age:'3-5', band:'preschool', price:17, rating:'4.9', reviews:'502', tag:"Editor's pick", coverBg:'#7A5CFF', coverFg:'#FFF4E4', pattern:dotsLight, patternSize:'30px 30px', blurb:'Big emotions, gently explained. A storm passes, the sun returns — and kids learn every feeling is allowed to visit.', inside:['32 pages','Social-emotional guide','Parent conversation prompts']},
+      {id:'sock', title:'Where Did The Sock Go?', type:'Storybook', age:'1-3', band:'toddler', price:16, rating:'4.8', reviews:'274', tag:'', coverBg:'#FF8FC5', coverFg:'#1B1510', pattern:stripesDark, patternSize:'auto', blurb:'A silly search around the house that sneaks in first prepositions — under, behind, inside — one lost sock at a time.', inside:['26 pages','Hide-and-seek flaps','First position words']},
+      {id:'farm', title:'First Words Farm', type:'Flashcards', age:'0-1', band:'baby', price:18, rating:'4.8', reviews:'331', tag:'', coverBg:'#2B4BFF', coverFg:'#FFF4E4', pattern:stripesLight, patternSize:'auto', blurb:'40 bold word cards of barnyard friends — the classic first-vocabulary starter, redrawn loud and bright.', inside:['40 word cards','Real-life imagery','Ring-bound option']},
+      {id:'library', title:'The Starter Library', type:'Bundle', age:'0-5', band:'all', price:99, compare:148, rating:'5.0', reviews:'1560', tag:'Save 33%', coverBg:'#1B1510', coverFg:'#FFF4E4', pattern:dotsLight, patternSize:'32px 32px', blurb:'Ten of our best-loved books in one keepsake box — a complete first shelf that grows from newborn nights to pre-K mornings.', inside:['10 hardcover + board books','Grows across ages 0–5','Gift-ready keepsake box']}
+    ];
+  }
+
+  go(screen){ this.setState({screen, orderPlaced:false}); if(typeof window!=='undefined') window.scrollTo({top:0,left:0,behavior:'instant'}); }
+  find(id){ return this.products().find(p=>p.id===id); }
+  flashAdd(id){ const p=this.find(id); this.setState({flash:p?p.title:'Book'}); clearTimeout(this._ft); this._ft=setTimeout(()=>this.setState({flash:null}),2400); }
+
+  componentDidMount(){
+    if(typeof window==='undefined') return;
+    // reveal on scroll
+    this._io = new IntersectionObserver((ents)=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.setAttribute('data-in','1'); this._io.unobserve(en.target); } }); }, {threshold:.12});
+    this._observeAll = ()=>{ document.querySelectorAll('[data-reveal]:not([data-in])').forEach(el=>this._io.observe(el)); };
+    this._observeAll();
+    // cursor follower
+    this._cur = {x:-200,y:-200,tx:-200,ty:-200,s:1,ts:1,press:1};
+    this._onMove = (e)=>{ this._cur.tx=e.clientX; this._cur.ty=e.clientY; };
+    this._onOver = (e)=>{ this._cur.ts = (e.target && e.target.closest && e.target.closest('button,a,input,[data-cur]')) ? 2.3 : 1; };
+    window.addEventListener('mousemove', this._onMove, {passive:true});
+    window.addEventListener('mouseover', this._onOver, {passive:true});
+    this._onDown = ()=>{ this._cur.press = .6; };
+    this._onUp = ()=>{ this._cur.press = 1; };
+    window.addEventListener('mousedown', this._onDown, {passive:true});
+    window.addEventListener('mouseup', this._onUp, {passive:true});
+    const loop = ()=>{ const c=this._cur; c.x+=(c.tx-c.x)*.16; c.y+=(c.ty-c.y)*.16; c.s+=((c.ts*c.press)-c.s)*.18;
+      if(!this._curNode || !this._curNode.isConnected) this._curNode = document.querySelector('[data-tt-cursor]');
+      if(this._curNode) this._curNode.style.transform = 'translate('+(c.x-10)+'px,'+(c.y-10)+'px) scale('+c.s+')';
+      this._raf = requestAnimationFrame(loop); };
+    this._raf = requestAnimationFrame(loop);
+    // safety: if one-shot entrance animations never start (throttled iframe), jump them to their end state
+    this._fin = setTimeout(()=>{ try { document.getAnimations().forEach(a=>{ const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null; if(a.pending && t && t.iterations === 1){ try{ a.finish(); }catch(e){} } }); } catch(e){} }, 1400);
+  }
+  componentDidUpdate(){ if(this._observeAll) requestAnimationFrame(()=>this._observeAll()); }
+  componentWillUnmount(){ if(this._io) this._io.disconnect(); if(this._raf) cancelAnimationFrame(this._raf); if(typeof window!=='undefined'){ window.removeEventListener('mousemove',this._onMove); window.removeEventListener('mouseover',this._onOver); window.removeEventListener('mousedown',this._onDown); window.removeEventListener('mouseup',this._onUp);} clearTimeout(this._ft); clearTimeout(this._fin); }
+
+  renderVals(){
+    const s = this.state;
+    const all = this.products();
+    const cur = this.find(s.selectedId) || all[0];
+
+    const lines = Object.keys(s.cart).filter(id=>s.cart[id]>0).map(id=>{ const p=this.find(id); const qty=s.cart[id]; return { p, qty, lineTotal:(p.price*qty), openIt:()=>{ this.setState({selectedId:id, qty:1}); this.go('product'); }, remove:()=>this.setState(st=>{const c={...st.cart};delete c[id];return{cart:c};}), inc:()=>this.setState(st=>({cart:{...st.cart,[id]:st.cart[id]+1}})), dec:()=>this.setState(st=>({cart:{...st.cart,[id]:Math.max(1,st.cart[id]-1)}})) }; });
+    const count = lines.reduce((n,l)=>n+l.qty,0);
+    const subtotal = lines.reduce((t,l)=>t+l.p.price*l.qty,0);
+    const discount = s.promoApplied ? +(subtotal*0.1).toFixed(2) : 0;
+    const afterDisc = subtotal - discount;
+    const freeAt = 35;
+    const shipFree = afterDisc>=freeAt;
+    const shipCost = (shipFree||count===0)?0:4.95;
+    const total = +(afterDisc+shipCost).toFixed(2);
+    const remain = Math.max(0, freeAt-afterDisc);
+    const shipPct = Math.min(100, Math.round(afterDisc/freeAt*100))+'%';
+    const shipMsg = shipFree ? '✓ Free shipping unlocked!' : ('Add $'+remain.toFixed(2)+' more for free shipping');
+
+    const filtered = all.filter(p=> (s.ageFilter==='all' || p.band===s.ageFilter || p.band==='all') && (s.typeFilter==='all' || p.type===s.typeFilter));
+    const mkChip=(key,label,setter,activeKey)=>({ label, go:()=>setter(key), bg: activeKey===key?'#1B1510':'#FFF4E4', fg: activeKey===key?'#FFF4E4':'#1B1510' });
+
+    const rots=['-3deg','2deg','-1.5deg','3deg','-2deg','1.5deg','-2.5deg','2.5deg'];
+    const marqueeBooks = all.map((p,i)=>({ p, rot:rots[i%rots.length], go:()=>{ this.setState({selectedId:p.id, qty:1}); this.go('product'); } }));
+
+    const related = all.filter(p=>p.id!==cur.id && (p.band===cur.band || p.band==='all' || cur.band==='all')).slice(0,4);
+    const relatedFill = related.length>=3 ? related : all.filter(p=>p.id!==cur.id).slice(0,4);
+
+    const dockDef=[ ['Home','home'], ['Shop','shop'], ['Brand','brand'] ];
+
+    return {
+      motionAttr: (this.props.ambientMotion ?? true) ? 'on' : 'off',
+      isHome:s.screen==='home', isShop:s.screen==='shop', isProduct:s.screen==='product', isCart:s.screen==='cart', isBrand:s.screen==='brand',
+      goHome:()=>this.go('home'),
+      shopAll:()=>{ this.setState({ageFilter:'all', typeFilter:'all'}); this.go('shop'); },
+      goCart:()=>this.go('cart'), goBrand:()=>this.go('brand'),
+      dockItems: dockDef.map(([label,scr])=>({ label, go:()=>this.go(scr), bg: s.screen===scr?'#1B1510':'transparent', fg: s.screen===scr?'#FFF4E4':'#1B1510' })),
+      count,
+      open:(id)=>{ this.setState({selectedId:id, qty:1}); this.go('product'); },
+      add:(id)=>{ this.setState(st=>({cart:{...st.cart,[id]:(st.cart[id]||0)+1}})); this.flashAdd(id); },
+      openLibrary:()=>{ this.setState({selectedId:'library', qty:1}); this.go('product'); },
+      flash:s.flash,
+
+      marqueeBooks,
+      heroFan: ['feelings','count','moon','truck','abc'].map((id,i)=>{ const p=this.find(id); return { p, rot:['-24deg','-12deg','0deg','12deg','24deg'][i], z:[1,3,5,4,2][i], delay:(0.1+i*0.07).toFixed(2)+'s', go:()=>{ this.setState({selectedId:id, qty:1}); this.go('product'); } }; }),
+      bestsellers: all.slice(0,4),
+      ageBands:[
+        {range:'0–1', label:'Baby', desc:'High-contrast board books & first words for brand-new humans.', bg:'#2B4BFF', fg:'#FFF4E4', go:()=>{ this.setState({ageFilter:'baby', typeFilter:'all'}); this.go('shop'); }},
+        {range:'1–3', label:'Toddler', desc:'Loud, silly stories, counting fun & books that survive teeth.', bg:'#FFB92E', fg:'#1B1510', go:()=>{ this.setState({ageFilter:'toddler', typeFilter:'all'}); this.go('shop'); }},
+        {range:'3–5', label:'Pre-K', desc:'Letters, big feelings & stories for almost-big kids.', bg:'#7A5CFF', fg:'#FFF4E4', go:()=>{ this.setState({ageFilter:'preschool', typeFilter:'all'}); this.go('shop'); }}
+      ],
+      bundleMinis:[
+        {title:'Moon, Are You Awake?', bg:'#2B4BFF', fg:'#FFF4E4', pattern:'radial-gradient(rgba(255,244,228,.28) 3px, transparent 3.5px)', patternSize:'28px 28px', rot:'-2deg'},
+        {title:'Count With Tabi', bg:'#FFB92E', fg:'#1B1510', pattern:'radial-gradient(rgba(27,21,16,.16) 3px, transparent 3.5px)', patternSize:'26px 26px', rot:'2deg'},
+        {title:'Feelings Are Weather', bg:'#7A5CFF', fg:'#FFF4E4', pattern:'radial-gradient(rgba(255,244,228,.28) 3px, transparent 3.5px)', patternSize:'30px 30px', rot:'1.5deg'},
+        {title:'The Very Loud Truck', bg:'#FF4E1F', fg:'#FFF4E4', pattern:'repeating-linear-gradient(-45deg, rgba(255,244,228,.16) 0 14px, transparent 14px 34px)', patternSize:'auto', rot:'-1.5deg'}
+      ],
+      reviews:[
+        {text:'The high-contrast art actually held my 4-month-old\u2019s attention. First book that ever did.', name:'Priya M.', meta:'Baby 0\u20131', initial:'P', bg:'#2B4BFF', rot:'-1.5deg', tape:'#FFB92E'},
+        {text:'\u201cThe Very Loud Truck\u201d is requested every single night. Worth every penny and then some.', name:'Devon R.', meta:'Toddler 1\u20133', initial:'D', bg:'#FF4E1F', rot:'1deg', tape:'#FF8FC5'},
+        {text:'Feelings Are Weather gave us the words for meltdowns. Genuinely changed our evenings.', name:'Sam & Kit', meta:'Pre-K 3\u20135', initial:'S', bg:'#7A5CFF', rot:'-.8deg', tape:'#23A25D'}
+      ],
+      subscribed:s.subscribed, notSubscribed:!s.subscribed, email:s.email,
+      setEmail:(e)=>this.setState({email:e.target.value}),
+      subscribe:(e)=>{ if(e&&e.preventDefault)e.preventDefault(); this.setState({subscribed:true}); },
+
+      shopList:filtered, shopCount:all.length, hasResults:filtered.length>0, noResults:filtered.length===0,
+      ageChips:[ mkChip('all','All',(k)=>this.setState({ageFilter:k}),s.ageFilter), mkChip('baby','Baby 0–1',(k)=>this.setState({ageFilter:k}),s.ageFilter), mkChip('toddler','Toddler 1–3',(k)=>this.setState({ageFilter:k}),s.ageFilter), mkChip('preschool','Pre-K 3–5',(k)=>this.setState({ageFilter:k}),s.ageFilter) ],
+      typeChips:[ mkChip('all','All',(k)=>this.setState({typeFilter:k}),s.typeFilter), mkChip('Storybook','Storybooks',(k)=>this.setState({typeFilter:k}),s.typeFilter), mkChip('Board Book','Board Books',(k)=>this.setState({typeFilter:k}),s.typeFilter), mkChip('Flashcards','Flashcards',(k)=>this.setState({typeFilter:k}),s.typeFilter), mkChip('Bundle','Bundles',(k)=>this.setState({typeFilter:k}),s.typeFilter) ],
+
+      cur, curHasCompare:cur.compare!=null, qty:s.qty, curLineTotal:(cur.price*s.qty),
+      incQty:()=>this.setState(st=>({qty:st.qty+1})), decQty:()=>this.setState(st=>({qty:Math.max(1,st.qty-1)})),
+      addCurrent:()=>{ this.setState(st=>({cart:{...st.cart,[cur.id]:(st.cart[cur.id]||0)+st.qty}})); this.flashAdd(cur.id); },
+      buyNow:()=>{ this.setState(st=>({cart:{...st.cart,[cur.id]:(st.cart[cur.id]||0)+st.qty}})); this.go('cart'); },
+      trustBadges:[{h:'Free ship $35+',s:'Out in 24 hours'},{h:'30-day returns',s:'Love it or send it back'},{h:'Chew-safe',s:'Non-toxic, tested'}],
+      related:relatedFill,
+
+      orderPlaced:s.orderPlaced, cartActive:!s.orderPlaced,
+      cartEmpty:count===0, cartFull:count>0,
+      cartLines:lines, subtotal:subtotal.toFixed(2), discount:discount.toFixed(2), total:total.toFixed(2),
+      shipLabel:(shipFree||count===0)?'FREE':'$4.95', shipMsg, shipPct,
+      promo:s.promo, setPromo:(e)=>this.setState({promo:e.target.value}), promoApplied:s.promoApplied,
+      applyPromo:()=>{ if((s.promo||'').trim().toUpperCase()==='HELLO10') this.setState({promoApplied:true}); },
+      placeOrder:()=>{ this.setState({orderPlaced:true, cart:{}}); if(typeof window!=='undefined') window.scrollTo({top:0,left:0,behavior:'instant'}); },
+
+      palette:[
+        {name:'Paper', hex:'#FFF4E4'}, {name:'Ink', hex:'#1B1510'}, {name:'Tomato', hex:'#FF4E1F'}, {name:'Cobalt', hex:'#2B4BFF'},
+        {name:'Sunny', hex:'#FFB92E'}, {name:'Bubblegum', hex:'#FF8FC5'}, {name:'Grass', hex:'#23A25D'}, {name:'Grape', hex:'#7A5CFF'}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

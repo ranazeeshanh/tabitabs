@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column;gap:14px;height:100%">
+  <button data-cur onClick="{{ openIt }}" style="cursor:pointer;position:relative;aspect-ratio:4/5;background:{{ p.coverBg }};background-image:{{ p.pattern }};background-size:{{ p.patternSize }};border:3px solid #1B1510;border-radius:18px;box-shadow:7px 7px 0 #1B1510;overflow:hidden;padding:20px;display:flex;align-items:flex-end;text-align:left;transition:transform .16s ease,box-shadow .16s ease" style-hover="transform:rotate(-2deg) translateY(-4px);box-shadow:10px 13px 0 #1B1510" style-active="transform:scale(.97)">
+    <sc-if value="{{ p.tag }}" hint-placeholder-val="Bestseller">
+      <span style="position:absolute;top:14px;right:12px;background:#FFF4E4;color:#1B1510;border:2.5px solid #1B1510;border-radius:999px;padding:7px 12px;font:700 10px/1 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(6deg);box-shadow:3px 3px 0 #1B1510">{{ p.tag }}</span>
+    </sc-if>
+    <span style="position:absolute;top:16px;left:18px;font:700 9px/1 'Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:{{ p.coverFg }};opacity:.75">TabiTabs Press</span>
+    <span style="font:700 clamp(24px,1.8vw,30px)/1.08 'Lobster Two',cursive;letter-spacing:0;color:{{ p.coverFg }};text-wrap:balance">{{ p.title }}</span>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:8px;flex:1;padding:0 2px">
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <span style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border:2px solid #1B1510;border-radius:999px;padding:5px 10px;background:#FFF4E4">{{ p.type }}</span>
+      <span style="font:700 10px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;border:2px solid #1B1510;border-radius:999px;padding:5px 10px;background:#FFF4E4">Ages {{ p.age }}</span>
+    </div>
+    <button data-cur onClick="{{ openIt }}" style="cursor:pointer;background:none;border:none;padding:0;text-align:left;font:700 22px/1.12 'Lobster Two',cursive;letter-spacing:0;color:#1B1510" style-hover="color:#FF4E1F">{{ p.title }}</button>
+    <div style="display:flex;align-items:center;gap:7px">
+      <span style="color:#FF4E1F;font-size:13px;letter-spacing:1.5px">★★★★★</span>
+      <span style="font:700 12px 'Space Mono',monospace;color:#1B1510">{{ p.rating }}</span>
+      <span style="font:400 12px 'Space Mono',monospace;color:#8d8375">({{ p.reviews }})</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto">
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <span style="font:600 26px/1 'Jost',sans-serif;color:#1B1510">${{ p.price }}</span>
+        <sc-if value="{{ hasCompare }}" hint-placeholder-val="{{ false }}"><span style="font:700 14px 'Space Mono',monospace;color:#b3a893;text-decoration:line-through">${{ p.compare }}</span></sc-if>
+      </div>
+      <button data-cur onClick="{{ addIt }}" aria-label="Add to cart" style="cursor:pointer;width:52px;height:52px;flex:none;border-radius:999px;background:#FF4E1F;color:#FFF4E4;border:3px solid #1B1510;box-shadow:4px 4px 0 #1B1510;font:500 26px/1 'Jost',sans-serif;display:flex;align-items:center;justify-content:center;padding-bottom:2px;transition:transform .12s,box-shadow .12s" style-hover="transform:translate(-2px,-2px) rotate(90deg);box-shadow:6px 6px 0 #1B1510" style-active="transform:translate(2px,2px);box-shadow:1px 1px 0 #1B1510">+</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:280,&quot;height&quot;:460},&quot;product&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;onOpen&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;},&quot;onAdd&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id:string)=&gt;void&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.product || {};
+    return {
+      p,
+      hasCompare: p.compare != null,
+      openIt: () => this.props.onOpen && this.props.onOpen(p.id),
+      addIt: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.props.onAdd && this.props.onAdd(p.id); }
+    };
+  }
+}
+</script>
+</body>
+</html>
