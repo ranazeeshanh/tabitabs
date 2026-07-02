@@ -116,6 +116,15 @@ body::after {
     transform: translateX(-50%) translateY(70px) scale(0.72);
   }
 }
+@keyframes tt-wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
 @keyframes tabi-blink {
   0%,
   91%,
@@ -202,6 +211,12 @@ body::after {
 }
 .tt-hop:hover {
   transform: translateY(-2px);
+}
+
+/* ambient doodle wiggle */
+.tt-wiggle {
+  animation: tt-wiggle 2.8s ease-in-out infinite;
+  transform-origin: center;
 }
 
 /* Tabi tilts his head on hover */

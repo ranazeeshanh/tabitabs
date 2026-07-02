@@ -10,6 +10,16 @@ import {
 } from "../data";
 import ProductCard from "../components/ProductCard";
 import TabiCat from "../components/TabiCat";
+import {
+  Burst,
+  CurlyArrow,
+  Heart,
+  Loop,
+  Paw,
+  Sparkle,
+  Squiggle,
+  Zigzag,
+} from "../components/Doodles";
 
 const chip: React.CSSProperties = {
   display: "inline-block",
@@ -65,7 +75,9 @@ export default function Home() {
           alignItems: "stretch",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <Sparkle wiggle size={30} color="#FF4E1F" style={{ position: "absolute", top: 2, right: "14%", transform: "rotate(12deg)" }} />
+          <Sparkle size={18} color="#FFB92E" style={{ position: "absolute", top: 40, right: "8%", transform: "rotate(-8deg)" }} />
           <span
             style={{
               display: "inline-flex",
@@ -127,9 +139,13 @@ export default function Home() {
             <span style={{ color: "#FF4E1F", fontSize: 18, letterSpacing: "2px" }}>★★★★★</span>
             <span style={{ font: "700 13px 'Space Mono',monospace" }}>4.9 · 3,200+ verified parent reviews</span>
           </div>
+          <Squiggle size={84} color="#FFB92E" style={{ marginTop: 14 }} />
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
           <div style={{ position: "relative", width: "100%", maxWidth: 660, height: "min(60vw,560px)", margin: "0 auto" }}>
+            <Burst wiggle size={34} color="#2B4BFF" style={{ position: "absolute", top: "4%", left: "1%", zIndex: 44 }} />
+            <Paw size={26} color="#1B1510" style={{ position: "absolute", bottom: "16%", left: "2%", zIndex: 44, transform: "rotate(-24deg)", opacity: 0.85 }} />
+            <Paw size={20} color="#1B1510" style={{ position: "absolute", bottom: "5%", left: "9%", zIndex: 44, transform: "rotate(14deg)", opacity: 0.7 }} />
             {heroFan.map((f) => (
               <button
                 key={f.id}
@@ -256,6 +272,7 @@ export default function Home() {
           <h2 style={{ font: "700 clamp(40px,6vw,84px)/1.05 'Lobster Two',cursive", letterSpacing: 0, margin: "18px 0 0" }}>
             Where are they<br />right now?
           </h2>
+          <Squiggle size={120} color="#FF4E1F" style={{ marginTop: 12 }} />
         </div>
         <div style={{ borderTop: "3px solid #1B1510" }}>
           {ageBands.map((a) => (
@@ -296,6 +313,7 @@ export default function Home() {
             <span style={{ ...chip, background: "#FFB92E", transform: "rotate(2deg)" }}>02 — Fresh off the press</span>
             <h2 style={{ font: "700 clamp(40px,6vw,84px)/1.05 'Lobster Two',cursive", letterSpacing: 0, margin: "18px 0 0" }}>
               The hits<span style={{ color: "#FF4E1F" }}>.</span>
+              <Sparkle wiggle size={28} color="#7A5CFF" style={{ marginLeft: 14, verticalAlign: "super" }} />
             </h2>
           </div>
           <button data-cur onClick={shopAll} className="tt-lift np" style={{ cursor: "pointer", background: "#FFF4E4", border: "3px solid #1B1510", borderRadius: 999, font: "600 15px 'Jost',sans-serif", padding: "14px 20px", ["--sh" as string]: "4px", ["--sh-h" as string]: "6px" }}>
@@ -310,7 +328,10 @@ export default function Home() {
       </section>
 
       {/* ============ MANIFESTO ============ */}
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "80px 22px 60px", textAlign: "center" }} data-reveal>
+      <section style={{ position: "relative", maxWidth: 1100, margin: "0 auto", padding: "80px 22px 60px", textAlign: "center" }} data-reveal>
+        <Heart wiggle size={34} color="#FF8FC5" style={{ position: "absolute", left: "5%", top: 70, transform: "rotate(-12deg)" }} />
+        <Loop size={38} color="#23A25D" style={{ position: "absolute", right: "5%", top: 92, transform: "rotate(10deg)" }} />
+        <CurlyArrow size={54} color="#8d8375" style={{ position: "absolute", left: "9%", bottom: 90, transform: "rotate(64deg)" }} />
         <p style={{ margin: 0, font: "700 clamp(30px,4.6vw,58px)/1.22 'Lobster Two',cursive", letterSpacing: 0, textWrap: "balance" }}>
           Books that survive{" "}
           <span className="manifesto-word" style={{ background: "#FFB92E", border: "2.5px solid #1B1510", borderRadius: 12, padding: "0 14px", ["--rot" as string]: "-1.5deg" }}>
@@ -378,6 +399,7 @@ export default function Home() {
           <span style={{ ...chip, background: "#FF8FC5", transform: "rotate(-2deg)" }}>03 — Grown-ups agree</span>
           <h2 style={{ font: "700 clamp(40px,6vw,84px)/1.05 'Lobster Two',cursive", letterSpacing: 0, margin: "18px 0 6px" }}>
             4.9 stars, 3,200 reviews<span style={{ color: "#FF4E1F" }}>.</span>
+            <Heart wiggle size={30} color="#FF4E1F" style={{ marginLeft: 14, verticalAlign: "baseline" }} />
           </h2>
         </div>
         <div data-reveal style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 26, marginTop: 30 }}>
@@ -403,6 +425,8 @@ export default function Home() {
       {/* ============ NEWSLETTER ============ */}
       <section style={{ maxWidth: 1280, margin: "0 auto", padding: "60px 22px 70px" }}>
         <div data-reveal style={{ background: "#23A25D", border: "3px solid #1B1510", borderRadius: 26, boxShadow: "8px 8px 0 #1B1510", padding: "44px 34px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: 30, alignItems: "center", position: "relative", overflow: "hidden" }}>
+          <Zigzag size={70} color="#FFF4E4" style={{ position: "absolute", top: 20, right: 26, opacity: 0.9 }} />
+          <Sparkle size={22} color="#FFB92E" style={{ position: "absolute", bottom: 22, right: "38%", transform: "rotate(14deg)" }} />
           <div>
             <h2 style={{ font: "700 clamp(32px,4.4vw,54px)/1.04 'Lobster Two',cursive", letterSpacing: 0, color: "#FFF4E4", margin: 0 }}>
               Get 10% off your first order<span style={{ color: "#FFB92E" }}>.</span>

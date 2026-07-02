@@ -1,5 +1,6 @@
 import { palette } from "../data";
 import TabiCat from "../components/TabiCat";
+import { doodleCatalog, Squiggle } from "../components/Doodles";
 
 const sectionLabel: React.CSSProperties = {
   font: "700 11px 'Space Mono',monospace",
@@ -121,6 +122,36 @@ export default function Brand() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* 05 Doodlography */}
+        <div data-reveal>
+          <div style={sectionLabel}>05 / Doodlography</div>
+          <div style={{ background: "#FFF4E4", border: "3px solid #1B1510", borderRadius: 26, boxShadow: "9px 9px 0 #1B1510", padding: "30px 30px 34px" }}>
+            <p style={{ font: "500 15px/1.5 'Space Grotesk',sans-serif", margin: "0 0 6px", maxWidth: "56ch" }}>
+              The hand-drawn layer. Ink-pen doodles scribble energy between the blocks —
+              <span style={{ font: "600 20px 'Caveat',cursive", color: "#FF4E1F" }}> drawn wobbly on purpose, like a kid got to the layout first!</span>
+            </p>
+            <Squiggle size={110} color="#FFB92E" style={{ marginBottom: 20 }} />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 14 }}>
+              {doodleCatalog.map(({ name, role, Comp }) => (
+                <div key={name} className="swatch" style={{ border: "3px solid #1B1510", borderRadius: 18, boxShadow: "5px 5px 0 #1B1510", overflow: "hidden", background: "#FFF4E4" }}>
+                  <div style={{ height: 96, borderBottom: "3px solid #1B1510", display: "flex", alignItems: "center", justifyContent: "center", background: "#FFF4E4" }}>
+                    <Comp size={name === "Squiggle" || name === "Scribble ring" ? 76 : name === "Curly arrow" || name === "Zigzag" ? 60 : 42} />
+                  </div>
+                  <div style={{ padding: "11px 13px" }}>
+                    <div style={{ font: "600 14px 'Jost',sans-serif" }}>{name}</div>
+                    <div style={{ font: "400 10.5px/1.4 'Space Mono',monospace", color: "#8d8375" }}>{role}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 22 }}>
+              <span style={{ font: "700 11px/1 'Space Mono',monospace", letterSpacing: ".08em", textTransform: "uppercase", border: "2.5px solid #1B1510", borderRadius: 999, padding: "8px 13px", background: "#FFF4E4" }}>Ink stroke · 4–5px round</span>
+              <span style={{ font: "700 11px/1 'Space Mono',monospace", letterSpacing: ".08em", textTransform: "uppercase", border: "2.5px solid #1B1510", borderRadius: 999, padding: "8px 13px", background: "#FFB92E" }}>Any palette color</span>
+              <span style={{ font: "700 11px/1 'Space Mono',monospace", letterSpacing: ".08em", textTransform: "uppercase", border: "2.5px solid #1B1510", borderRadius: 999, padding: "8px 13px", background: "#FFF4E4" }}>Decorative only — never UI</span>
+            </div>
           </div>
         </div>
 
